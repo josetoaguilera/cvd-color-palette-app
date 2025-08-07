@@ -15,7 +15,7 @@ A full-stack web application for generating accessible color palettes optimized 
 
 ### Frontend
 - React 18 with TypeScript
-- Modern CSS with responsive design
+- Tailwind CSS for modern, responsive styling
 - Axios for API communication
 
 ### Backend
@@ -76,7 +76,7 @@ In the backend directory:
 python app.py
 ```
 
-The Flask API will be available at `http://localhost:5000`
+The Flask API will be available at `http://localhost:5001`
 
 ### 2. Start the Frontend Development Server
 
@@ -85,11 +85,11 @@ In the frontend directory:
 npm start
 ```
 
-The React app will be available at `http://localhost:3000`
+The React app will be available at `http://localhost:3001` (or another port if 3000/3001 is occupied)
 
 ## API Endpoints
 
-### Base URL: `http://localhost:5000/api`
+### Base URL: `http://localhost:5001/api`
 
 - `GET /health` - Health check endpoint
 - `GET /cvd-types` - Get available CVD types

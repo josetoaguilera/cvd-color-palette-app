@@ -1,5 +1,4 @@
 import React from 'react';
-import './ColorPalette.css';
 
 interface ColorPaletteProps {
   colors: string[];
@@ -14,13 +13,13 @@ const ColorPalette: React.FC<ColorPaletteProps> = ({ colors, title, onColorClick
   };
 
   return (
-    <div className="color-palette">
-      {title && <h3 className="palette-title">{title}</h3>}
-      <div className="color-grid">
+    <div className="my-5">
+      {title && <h3 className="mb-4 text-gray-800 text-lg font-semibold">{title}</h3>}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-4 mb-5">
         {colors.map((color, index) => (
           <div
             key={index}
-            className="color-swatch"
+            className="relative h-24 rounded-lg cursor-pointer transition-all duration-200 shadow-md hover:-translate-y-0.5 hover:shadow-lg overflow-hidden group"
             style={{ backgroundColor: color }}
             onClick={() => {
               copyToClipboard(color);
@@ -28,8 +27,8 @@ const ColorPalette: React.FC<ColorPaletteProps> = ({ colors, title, onColorClick
             }}
             title={`Click to copy: ${color}`}
           >
-            <div className="color-info">
-              <span className="color-value">{color}</span>
+            <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-70 text-white p-2 text-xs font-mono text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-200">
+              <span className="font-semibold">{color}</span>
             </div>
           </div>
         ))}

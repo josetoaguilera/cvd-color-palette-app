@@ -14,12 +14,12 @@ check_port() {
 }
 
 # Check if backend is already running
-if check_port 5000; then
-    echo "⚠️  Backend server is already running on port 5000"
+if check_port 5001; then
+    echo "⚠️  Backend server is already running on port 5001"
 else
     echo "🐍 Starting backend server..."
     cd backend
-    source venv/bin/activate
+    source venv/bin/activate 2>/dev/null || echo "Virtual environment activation failed"
     python app.py &
     BACKEND_PID=$!
     echo "Backend started with PID: $BACKEND_PID"
@@ -44,8 +44,8 @@ fi
 echo ""
 echo "🎉 Application is starting up!"
 echo ""
-echo "📍 Frontend: http://localhost:3000"
-echo "📍 Backend API: http://localhost:5000"
+echo "📍 Frontend: http://localhost:3001"
+echo "📍 Backend API: http://localhost:5001"
 echo ""
 echo "Press Ctrl+C to stop the servers"
 

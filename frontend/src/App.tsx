@@ -4,7 +4,6 @@ import PaletteGenerator from './components/PaletteGenerator';
 import ColorPalette from './components/ColorPalette';
 import { api } from './api';
 import { PaletteResponse } from './types';
-import './App.css';
 
 function App() {
   const [selectedCVD, setSelectedCVD] = useState('protanopia');
@@ -61,17 +60,23 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <header className="app-header">
-        <h1>CVD Color Palette Generator</h1>
-        <p>Generate accessible color palettes for color vision deficiency</p>
-        <div className={`api-status ${apiStatus}`}>
+    <div className="min-h-screen flex flex-col font-sans bg-gray-100">
+      <header className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white py-10 px-5 text-center shadow-lg">
+        <h1 className="m-0 mb-2 text-4xl font-bold">CVD Color Palette Generator</h1>
+        <p className="m-0 mb-5 text-xl opacity-90">Generate accessible color palettes for color vision deficiency</p>
+        <div className={`inline-block py-1.5 px-3 rounded-full text-sm font-medium uppercase tracking-wide border ${
+          apiStatus === 'connected' 
+            ? 'bg-green-200 bg-opacity-20 text-green-300 border-green-300 border-opacity-30' 
+            : apiStatus === 'disconnected'
+            ? 'bg-red-200 bg-opacity-20 text-red-300 border-red-300 border-opacity-30'
+            : 'bg-yellow-200 bg-opacity-20 text-yellow-300 border-yellow-300 border-opacity-30'
+        }`}>
           API Status: {apiStatus}
         </div>
       </header>
 
-      <main className="app-main">
-        <div className="controls-section">
+      <main className="flex-1 max-w-6xl mx-auto p-10 w-full box-border">
+        <div className="bg-white p-8 rounded-xl shadow-lg mb-8">
           <CVDSelector
             selectedCVD={selectedCVD}
             onCVDChange={setSelectedCVD}
@@ -84,22 +89,22 @@ function App() {
         </div>
 
         {error && (
-          <div className="error-message">
+          <div className="bg-red-50 text-red-800 p-4 rounded-lg border border-red-200 mb-5 text-center">
             {error}
           </div>
         )}
 
         {generatedPalette.length > 0 && (
-          <div className="results-section">
+          <div className="bg-white p-8 rounded-xl shadow-lg">
             <ColorPalette
               colors={generatedPalette}
               title={`Generated Palette for ${selectedCVD}`}
             />
             
-            <div className="palette-actions">
+            <div className="flex gap-4 justify-center mt-5">
               <button
                 onClick={handleValidateColors}
-                className="validate-btn"
+                className="py-2.5 px-5 border-none rounded-md text-sm font-semibold cursor-pointer transition-colors duration-300 bg-cyan-500 text-white hover:bg-cyan-600"
               >
                 Validate Colors
               </button>
@@ -108,7 +113,7 @@ function App() {
                   const paletteText = generatedPalette.join(', ');
                   navigator.clipboard.writeText(paletteText);
                 }}
-                className="copy-all-btn"
+                className="py-2.5 px-5 border-none rounded-md text-sm font-semibold cursor-pointer transition-colors duration-300 bg-gray-500 text-white hover:bg-gray-600"
               >
                 Copy All Colors
               </button>
@@ -117,8 +122,8 @@ function App() {
         )}
       </main>
 
-      <footer className="app-footer">
-        <p>Built with React, TypeScript, and Flask using cvd-color-palette-generator</p>
+      <footer className="bg-gray-800 text-white text-center py-5 mt-auto">
+        <p className="m-0 opacity-80">Built with React, TypeScript, and Flask using cvd-color-palette-generator</p>
       </footer>
     </div>
   );
